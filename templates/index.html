@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroSports | Field Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="main-title">AeroSports Field Booking</h1>
+        <div class="accent-line"></div>
+    </div>
+
+    <main class="app-container">
+        <section class="booking-interface">
+            <!-- Left Side: Booking Controls (Cards Grid Style) -->
+            <div class="booking-controls">
+                
+                <form id="booking-form" class="booking-form">
+                    
+                    <!-- Games Grid -->
+                    <div class="form-section-label">Select Arena</div>
+                    <div class="games-grid">
+                        <label class="game-card">
+                            <input type="radio" name="game" value="tennis" checked>
+                            <span class="card-content">
+                                <i class="ri-tennis-ball-line icon-main"></i>
+                                <span>Tennis</span>
+                            </span>
+                        </label>
+                        <label class="game-card">
+                            <input type="radio" name="game" value="cricket">
+                            <span class="card-content">
+                                <i class="ri-basketball-line icon-main"></i>
+                                <span>Cricket</span>
+                            </span>
+                        </label>
+                        <label class="game-card">
+                            <input type="radio" name="game" value="football">
+                            <span class="card-content">
+                                <i class="ri-football-line icon-main"></i>
+                                <span>Football</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Details Card -->
+                    <div class="details-card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date-select">Reservation Date</label>
+                                <input type="date" id="date-select" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Duration</label>
+                                <div class="duration-toggle">
+                                    <label>
+                                        <input type="radio" name="duration" value="30" checked>
+                                        <span>30 Min</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="duration" value="60">
+                                        <span>1 Hour</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guest-name">Guest Name</label>
+                            <input type="text" id="guest-name" placeholder="Enter guest name" required autocomplete="off">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guest-email">Email Address</label>
+                            <input type="email" id="guest-email" placeholder="example@email.com" required autocomplete="off">
+                        </div>
+
+                        <div class="form-action">
+                            <button type="submit" id="book-btn" class="btn-primary" disabled>
+                                Select a Slot
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div id="booking-feedback" class="feedback-msg"></div>
+            </div>
+
+            <!-- Right Side: Schedule & Available Slots (Mobile App Style) -->
+            <div class="schedule-view">
+                <div class="mobile-frame">
+                    <div class="mobile-header">
+                        <div class="time-bar">09:00 <i class="ri-signal-wifi-fill"></i> <i class="ri-battery-fill"></i></div>
+                        <div class="title-bar">
+                            <h2>Schedule</h2>
+                            <i class="ri-notification-4-line"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="green-banner">
+                        <div>
+                            <span class="banner-subtitle">Today</span>
+                            <h3 class="banner-title" id="banner-date">Select a Date</h3>
+                        </div>
+                        <button class="btn-detail">Detail</button>
+                    </div>
+
+                    <div class="schedule-body">
+                        <div class="schedule-header">
+                            <h3>Available Slots</h3>
+                            <a href="#" class="see-all">See All</a>
+                        </div>
+                        
+                        <div class="slots-container" id="slots-container">
+                            <!-- Slots will be populated by script.js -->
+                            <div class="empty-state">
+                                <i class="ri-calendar-event-line"></i>
+                                <p>Select a date to view slots.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
